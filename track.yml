@@ -30,7 +30,7 @@ instructors: []
 skipping_enabled: true
 idle_timeout: 3600
 timelimit: 1200
-sandbox_preset: base-image
+sandbox_preset: bookworm-preset
 lab_config:
   extend_ttl: 300
   sidebar_enabled: true
