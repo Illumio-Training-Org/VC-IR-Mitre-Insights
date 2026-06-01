@@ -21,6 +21,11 @@ notes:
     - **120–159** — Threat Hunter
     - **80–119** — Developing Analyst
     - **Below 80** — Needs Review
+tabs:
+- title: Challenge
+  type: service
+  hostname: bookworm
+  port: 8080
 difficulty: ""
 timelimit: 0
 lab_config:
