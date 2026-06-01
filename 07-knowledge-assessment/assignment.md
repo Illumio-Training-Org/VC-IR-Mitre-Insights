@@ -22,7 +22,8 @@ notes:
     - **80–119** — Developing Analyst
     - **Below 80** — Needs Review
 tabs:
-- title: Challenge
+- id: 3uyxnfuylcfj
+  title: Challenge
   type: service
   hostname: bookworm
   port: 8080

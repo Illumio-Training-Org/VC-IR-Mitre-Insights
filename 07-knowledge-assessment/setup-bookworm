@@ -1,4 +1,4 @@
-#!bin/sh
+#!/bin/sh
 
 apt-get update -o Acquire::Check-Valid-Until=false \
                 -o Acquire::Languages=none \
@@ -12,7 +12,7 @@ mkdir /opt/lab
 cd /opt/lab
 
 curl -L -o index.html \
-https://raw.githubusercontent.com/Illumio-Training-Org/Mitre-01-Labs/blob/main/index7.html
+https://raw.githubusercontent.com/Illumio-Training-Org/Mitre-01-Labs/main/index7.html
 
 
 python3 -m http.server 8080 > server.log 2>&1 &
