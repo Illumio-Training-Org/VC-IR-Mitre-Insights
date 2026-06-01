@@ -37,7 +37,7 @@ lab_config:
   hideStopButton: false
   feedback_recap_enabled: true
   feedback_tab_enabled: false
-  override_challenge_layout: true
+  override_challenge_layout: false
   default_layout: AssignmentLeft
   default_layout_sidebar_size: 100
   loadingMessages: true

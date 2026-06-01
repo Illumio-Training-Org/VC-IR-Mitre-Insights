@@ -122,29 +122,7 @@ https://attack.mitre.org/techniques/enterprise/
 
 ---
 
-# Task 2: How Illumio Insights Uses the ATT&CK Language
-==========
-
-## Task 2.1 – Insights and ATT&CK
-
-**1 )** In your **Illumio Console**, navigate to:
-
-**Insights → Insights Agent**
-
-**2 )** Select any existing investigation or persona summary. Wherever you see a Tactic label — for example, **TA0008** or **TA0010** — that label is a direct reference to the MITRE ATT&CK Tactic you just studied.
-
-**3 )** Illumio Insights automatically maps the network behaviour it observes to ATT&CK Tactics and surfaces them in:
-
-- **Insights Agent** investigation summaries
-- The **Findings** section of each investigation
-- **Recommended Actions** — each action references the Tactic it addresses
-
-> [!NOTE]
-> You do not need to manually identify which Tactic is occurring. Insights does the classification. Your role is to understand what each Tactic means so you can judge severity, prioritise response, and decide what action to take. That is the value of learning this framework.
-
----
-
-## Task 2.2 – The Threat Actor Categories
+## Task 1.4 – The Threat Actor Categories
 
 **1 )** Attackers come from many different backgrounds. Understanding who is likely to target your organisation shapes which Tactics and Techniques you should prioritise:
 
@@ -160,7 +138,46 @@ https://attack.mitre.org/techniques/enterprise/
 
 ---
 
-## Task 2.3 – The Insights Console: Menu Overview and Personas
+# Task 2: How Illumio Insights Uses the ATT&CK Language
+==========
+
+## Task 2.1 – Introduction to Illumio Insights
+
+**1 )** In your **Illumio Console**, navigate to:
+
+**Insights → Insights Agent Findings**
+
+This is the primary investigation hub in Illumio Insights. It surfaces AI-generated investigative reports based on your environment's network behaviour, mapped directly to ATT&CK Tactics and Techniques. Wherever you see a Tactic label — for example, **TA0008** or **TA0010** — that is a direct reference to the MITRE ATT&CK Tactic you are studying in this course.
+
+**2 )** Insights organises its views around **personas** — pre-configured lenses that filter findings based on your security role. The same underlying data is always present; the persona controls which views are surfaced and how findings are prioritised.
+
+To select a persona, open the **Properties to View** dropdown at the top of the Insights Agent Findings page. Select one or more personas from the list and click **Done**. You can select **multiple personas simultaneously** — useful when an investigation spans IR and threat hunting responsibilities.
+
+The available personas and the roles they are designed for:
+
+| Persona | Typical Roles |
+|---|---|
+| **All Insights** *(default)* | Cloud security architect, security engineer, DevSecOps engineer, threat detection engineer |
+| **Threat Hunting** | SOC analyst, threat detection engineer, threat hunter |
+| **Incident Response** | Cloud security engineer |
+| **Malware Defense** | Vulnerability management engineer, security risk analyst |
+| **Compliance Monitoring** | GRC analyst, cloud compliance analyst, cybersecurity risk analyst |
+| **Data Security** | Security risk analyst |
+| **Executive Dashboard** | CISO, VPs and other executives |
+| **IT Manager** | IT manager |
+
+**3 )** Illumio Insights automatically maps the network behaviour it observes to ATT&CK Tactics and surfaces them in:
+
+- **Insights Agent Findings** — investigation summaries scoped to the selected persona
+- The **Findings** section of each investigation — each threat is labelled with its ATT&CK Tactic ID
+- **Recommended Actions** — each action references the Tactic it addresses
+
+> [!NOTE]
+> You do not need to manually identify which Tactic is occurring. Insights does the classification. Your role is to understand what each Tactic means so you can judge severity, prioritise response, and decide what action to take. That is the value of learning this framework.
+
+---
+
+## Task 2.2 – The Insights Console: Menu Overview and Personas
 
 **1 )** The **Insights** section of the Illumio console contains nine views, each surfacing a different category of security data from your environment. You will use these views throughout this course. Here is what each one is:
 
@@ -177,36 +194,11 @@ https://attack.mitre.org/techniques/enterprise/
 | **Malicious IP Traffic** | Flows from your workloads to IP addresses matched against threat intelligence feeds |
 
 > [!NOTE]
-> This course covers all nine views. The table in step 5 below maps where each is explored in depth. For now, focus on understanding what each view is — the context for *why* each matters builds as you work through the modules.
+> This course covers all nine views. The table in step 3 below maps where each is explored in depth. For now, focus on understanding what each view is — the context for *why* each matters builds as you work through the modules.
 
 ---
 
-**2 )** Insights organises its views around **personas** — pre-configured lenses that filter what you see based on your security role. The same underlying data is always present; the persona controls which views are surfaced and how findings are prioritised.
-
-To select a persona:
-
-1. Navigate to **Insights → Insights Agent Findings**
-2. Open the **Properties to View** dropdown at the top of the page
-3. Select one or more personas from the list and click **Done**
-
-You can select **multiple personas simultaneously** — useful when an investigation spans IR and threat hunting responsibilities.
-
-The available personas and the roles they are designed for:
-
-| Persona | Typical Roles |
-|---|---|
-| **All Insights** *(default)* | Cloud security architect, security engineer, DevSecOps engineer, threat detection engineer |
-| **Threat Hunting** | SOC analyst, threat detection engineer, threat hunter |
-| **Incident Response** | Cloud security engineer |
-| **Malware Defense** | Vulnerability management engineer, security risk analyst |
-| **Compliance Monitoring** | GRC analyst, cloud compliance analyst, cybersecurity risk analyst |
-| **Data Security** | Security risk analyst |
-| **Executive Dashboard** | CISO, VPs and other executives |
-| **IT Manager** | IT manager |
-
----
-
-**3 )** The **Threat Hunting** persona is the deepest investigative tool in Insights and the one this course focuses on throughout. It is designed for analysts who need to move from an initial signal to a structured, evidence-based picture of what is happening in the environment.
+**2 )** The **Threat Hunting** persona is the deepest investigative tool in Insights and the one this course focuses on throughout. It is designed for analysts who need to move from an initial signal to a structured, evidence-based picture of what is happening in the environment.
 
 To launch a Threat Hunter investigation:
 
@@ -232,7 +224,7 @@ The analysis takes a few minutes. When complete, the report contains four struct
 
 ---
 
-**4 )** Two features inside the Threat Hunter persona let you refine how investigations develop over time:
+**3 )** Two features inside the Threat Hunter persona let you refine how investigations develop over time:
 
 **Comments** — You can add comments to any Finding. Insights Agent classifies each automatically:
 
@@ -246,7 +238,7 @@ The analysis takes a few minutes. When complete, the report contains four struct
 
 ---
 
-**5 )** The nine Insights menu items are covered in depth across this course at the points where they are most relevant to the ATT&CK concepts being studied:
+**4 )** The nine Insights menu items are covered in depth across this course at the points where they are most relevant to the ATT&CK concepts being studied:
 
 | Menu Item | Covered in depth | ATT&CK connection |
 |---|---|---|

@@ -179,11 +179,19 @@ https://attack.mitre.org/tactics/TA0008/
 > [!IMPORTANT]
 > **T1021 (Remote Services)** is one of the most-used Lateral Movement Techniques across all major APT groups and ransomware operators. The Risky Traffic view in Illumio Insights is specifically designed to surface these flows. An unexpected SMB connection from a workstation to a database server is a concrete, observable signal of T1021.002 in progress.
 
-**4 )** Navigate to:
+**4 )** The Risky Services Traffic view is interactive — selecting a service updates every other tile on the page for that service. Use this to investigate lateral movement signals systematically:
 
-**Insights → Resource Traffic**
+| Component | What it shows | How to use it |
+|---|---|---|
+| **Risky Services Traffic** | Each risky service with columns for flows and bytes | Click any column header to sort. Select a service row to scope all other tiles to that protocol |
+| **Top Destination Roles Using** | Proportion of traffic the selected service represents across your environment | Updates automatically when you select a service in the table |
+| **Top 10 Workloads Using** | The ten workloads generating the most traffic for the selected service | Your starting point for identifying the most active lateral movement participants — a workload at the top of this list for RDP or SMB warrants immediate review against its label and expected role |
+| **Traffic by Zones for** | Distribution of risky service traffic across network zones and cloud providers | Identifies whether lateral movement signals are confined to one segment or crossing zone boundaries |
+| **Workloads list** | The full list of workloads involved in risky service traffic | Updates to reflect whichever service is currently selected |
+| **Filters** | Time period and Allowed / Denied / Both | Narrow to a specific incident window using time period; use Allowed/Denied to distinguish what your policy is permitting vs. blocking — unexpected *allowed* RDP or SMB is the higher-priority signal |
 
-This view shows traffic at the individual workload level. Select any workload you identified from the Risky Services Traffic view and review what it is communicating with. This gives you the workload-level map of potential lateral movement paths in your environment.
+> [!TIP]
+> Start with SMB (port 445) and RDP (port 3389) — select each in the services table and review the Top 10 Workloads list. Any workload appearing prominently in both services is communicating using the two most common lateral movement protocols simultaneously. Cross-reference those workloads against their labels in Label Insights (Task 2.4) to assess whether the traffic is expected.
 
 ---
 
@@ -193,7 +201,7 @@ This view shows traffic at the individual workload level. Select any workload yo
 
 **Insights → Label Insights**
 
-**2 )** **Labels** are how Illumio classifies workloads — by role, environment, application, and location. Label Insights shows your entire workload inventory organised by these classifications, giving you a structured view of what you have and how it is grouped.
+**2 )** **Label Insights** bridges your on-premises and cloud environments by combining telemetry from VEN-protected data centre workloads with cloud-native flow data from Illumio's Cloud product. The result is a single, label-driven view of traffic behaviour across your entire hybrid estate — whether a workload runs in a physical data centre or a public cloud, it appears here under the same classification framework.
 
 **3 )** Review the label dimensions shown. For each workload listed, consider:
 
@@ -203,11 +211,6 @@ This view shows traffic at the individual workload level. Select any workload yo
 
 > [!IMPORTANT]
 > Labels are the foundation of everything you see in Risky Services Traffic. When Insights surfaces an unexpected RDP connection, the label on the *source* workload is what tells you whether that connection is suspicious. An RDP connection originating from a workload labelled **Jump-Host** is normal administrative behaviour. The same connection originating from a workload labelled **Database** is a strong indicator of **Lateral Movement (TA0008)** — a compromised database host being used as a pivot point. Without accurate labels, Risky Services Traffic flows are difficult to interpret. With them, the anomalies are obvious.
-
-**4 )** Identify any workloads in your environment that are currently **unlabelled**. Unlabelled workloads are a blind spot — Insights cannot contextualise their traffic, and their behaviour cannot be accurately assessed as normal or suspicious.
-
-> [!TIP]
-> A common finding in initial Insights deployments is a mix of well-labelled production workloads and unlabelled development or shadow infrastructure. The unlabelled workloads are the ones most likely to be overlooked in an investigation — and the ones attackers most often target as stepping stones precisely because they attract less scrutiny.
 
 ---
 

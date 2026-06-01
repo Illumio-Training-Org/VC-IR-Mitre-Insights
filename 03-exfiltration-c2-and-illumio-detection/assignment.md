@@ -179,18 +179,25 @@ https://attack.mitre.org/tactics/TA0011/
 
 **Insights → Firewall Insights**
 
-**2 )** **Firewall Insights** shows traffic at the policy enforcement layer — what your segmentation rules are currently blocking, what they are allowing, and where gaps exist between what you intend to permit and what is actually flowing. It operates on the same traffic data as the other Insights views but surfaces it from a controls perspective rather than a threat perspective.
+> [!NOTE]
+> Firewall Insights requires integration with a supported firewall before data will appear. Supported sources include **AWS Network Firewall**, **Azure Firewall**, **Check Point**, **Fortinet**, and **Palo Alto Networks**. If your organisation has not yet onboarded a firewall, this view will be empty — refer to the Illumio Insights documentation for integration steps.
 
-**3 )** Review the traffic shown. For the context of this module, focus on two patterns:
+**2 )** Firewall Insights ingests and analyses log data from your connected firewalls and correlates it with Illumio's workload traffic data. Where other Insights views surface what *is* happening on your network, Firewall Insights tells you what your firewall rules are *doing* about it — which flows are being permitted, which are being blocked, and where your rule set has gaps. For C2 and exfiltration investigations, this is the layer that confirms whether a suspicious flow is reaching its destination or being stopped at the perimeter.
 
-**Blocked outbound traffic** — Your policy is actively denying connections from internal workloads to external destinations. This is the policy working correctly. However, look at *which* workloads are generating blocked outbound attempts. A workload repeatedly attempting connections that are being denied may indicate an attacker trying to establish a C2 channel (TA0011) and searching for an open port or protocol.
+**3 )** The view contains five widgets. You can filter the entire page by one or more connected firewalls:
 
-**Allowed traffic with no expected business purpose** — Traffic that is not blocked but has no clear justification. This is the more dangerous pattern — it represents active flows that your policy permits but that may not have been explicitly authorised. Unexpected outbound HTTPS from a database server, for example, would be allowed by many default policies while being a strong indicator of exfiltration (TA0010).
+| Widget | What it shows | How to use it |
+|---|---|---|
+| **Risky Service Traffic** | Risky services across all firewalls — service name, port, protocol, flows, bytes, and a delta field that flags significant increases with a red arrow | Focus on services with rising delta flows — a sudden increase in RDP or SMB flows through a firewall is a lateral movement signal worth investigating |
+| **Top Traffic** | A circular graph of the firewalls with the highest traffic volumes | Identify which firewall is carrying the most load; click Flows or Bytes to switch the metric |
+| **Top 10 Most Used Rules** | The firewall rules triggered most often, with vendor, rule ID, and flows/bytes | Rules with unexpectedly high hit counts — particularly permit rules for sensitive services — may indicate policy gaps being actively exploited |
+| **Traffic by Zone** | Traffic volumes between your defined network zones (Source Zone → Destination Zone) | Unexpected cross-zone flows indicate traffic crossing boundaries it should not — a key signal for lateral movement and exfiltration attempts |
+| **Traffic Query Results** | A filterable list of all firewall traffic across all connected vendors | Filter by source IP, port, protocol, zone, or vendor to investigate a specific flow in detail |
 
 > [!IMPORTANT]
-> Firewall Insights maps directly to **ATT&CK Technique T1008 – Fallback Channels**. Attackers who find their primary C2 channel blocked will systematically try alternative protocols — HTTP, then HTTPS, then DNS, then ICMP — until they find one that passes through. A pattern of blocked attempts across multiple protocols from the same workload, followed by a successful outbound connection on a different protocol, is exactly what T1008 looks like in practice. Firewall Insights is where that pattern becomes visible.
+> Firewall Insights maps directly to **ATT&CK Technique T1008 – Fallback Channels**. When an attacker's primary C2 channel is blocked, they try alternative protocols — HTTP, then HTTPS, then DNS, then ICMP — until one passes through. A rising delta in the Risky Service Traffic widget for one protocol, followed by that protocol going quiet while another rises, is exactly what T1008 looks like at the firewall layer. Cross-reference any workloads appearing here against Malicious IP Traffic and External Data Transfer to build the full picture.
 
-**4 )** Note any persistent blocked attempts in your environment. Cross-reference the source workloads against what you observed in Malicious IP Traffic and External Data Transfer. Blocked attempts from the same workload that also appears in those views significantly strengthens the case for an active C2 investigation.
+**4 )** Note any persistent blocked attempts in your environment. Blocked attempts from the same workload that also appears in Malicious IP Traffic or External Data Transfer significantly strengthens the case for an active C2 investigation.
 
 ---
 
