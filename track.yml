@@ -30,16 +30,13 @@ developers:
 instructors: []
 skipping_enabled: true
 idle_timeout: 3600
-timelimit: 1200
+timelimit: 3600
 sandbox_preset: base-image
 lab_config:
-  extend_ttl: 300
+  extend_ttl: 1200
   sidebar_enabled: true
   hideStopButton: false
   feedback_recap_enabled: true
   feedback_tab_enabled: false
-  override_challenge_layout: false
-  default_layout: AssignmentLeft
-  default_layout_sidebar_size: 100
   loadingMessages: true
 enhanced_loading: null
