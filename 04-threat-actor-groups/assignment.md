@@ -156,9 +156,9 @@ https://attack.mitre.org/tactics/TA0005/
 
 **3 )** In your **Illumio Console**, revisit:
 
-**Insights → Risky Traffic**
+**Insights → Risky Services Traffic**
 
-Consider: if any of these groups had gained Initial Access to one workload in your environment, which of the Risky Traffic flows currently shown would represent their lateral movement paths? Which workloads would be their most likely next targets?
+Consider: if any of these groups had gained Initial Access to one workload in your environment, which of the Risky Services Traffic flows currently shown would represent their lateral movement paths? Which workloads would be their most likely next targets?
 
 > [!TIP]
 > This mental exercise — mapping known APT Technique profiles to what you observe in your own Insights console — is how you build a **threat-informed** picture of your estate's exposure. The question to ask is not "could we be targeted?" but "if we were targeted by this group, what would they try, and can I see it in Insights?"
@@ -174,7 +174,31 @@ Consider: if any of these groups had gained Initial Access to one workload in yo
 - **APT39** — as a high-value data source for Iranian intelligence
 - **Lazarus Group** — as a direct financial theft target via SWIFT, cryptocurrency, and payment systems
 
-**2 )** All four groups use T1021 for lateral movement. All four would appear in Illumio Insights' Risky Traffic view. The defensive response is the same regardless of which group is responsible — restrict lateral movement protocols to only the hosts that legitimately need them.
+**2 )** All four groups use T1021 for lateral movement. All four would appear in Illumio Insights' Risky Services Traffic view. The defensive response is the same regardless of which group is responsible — restrict lateral movement protocols to only the hosts that legitimately need them.
+
+---
+
+## Task 3.3 – Country Insights: Nation-State Attribution in Your Environment
+
+**1 )** Navigate to:
+
+**Insights → Country Insights**
+
+**2 )** You have now studied the four primary nation-state threat actors and their countries of attribution. Apply that knowledge directly to what Country Insights shows you. For each country represented in your external traffic, consider whether your organisation has a legitimate operational reason for that connection:
+
+| ATT&CK Group | Country | What unexpected traffic might indicate |
+|---|---|---|
+| APT28 | Russia | Espionage-motivated C2 — targeting credentials, email, strategic communications |
+| APT41 | China | Dual-use: IP theft for state interests and financially motivated cybercrime |
+| APT39 | Iran | Bulk data collection from telecommunications, travel, and financial services workloads |
+| Lazarus Group | North Korea | Financial theft via SWIFT, cryptocurrency infrastructure, or payment systems |
+
+**3 )** Cross-reference what Country Insights shows against your Malicious IP Traffic findings from Module 3. A workload with an active connection to a known malicious IP in a country associated with a threat actor relevant to your industry warrants immediate investigation — the combination of geography and threat intelligence match is a high-confidence signal.
+
+> [!IMPORTANT]
+> Country Insights does not confirm attribution on its own — C2 infrastructure is routinely staged in neutral third countries to obscure origin. An attacker attributed to China may route traffic through a server in the Netherlands. What Country Insights does is flag *unexpected* geographies so you can prioritise which flows to investigate further. The Malicious IP Traffic view provides the threat intelligence confirmation; Country Insights provides the context.
+
+**4 )** Make a note of any countries in your traffic profile that are unexpected given your organisation's geography and business relationships. These become input for your Threat Hunter investigation in Module 5 — an unexplained connection to an unexpected geography is exactly the kind of starting point the Threat Hunter persona is designed to investigate.
 
 ---
 

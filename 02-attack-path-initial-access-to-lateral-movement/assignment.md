@@ -166,9 +166,9 @@ https://attack.mitre.org/tactics/TA0008/
 
 **1 )** In your **Illumio Console**, navigate to:
 
-**Insights → Risky Traffic**
+**Insights → Risky Services Traffic**
 
-**2 )** The **Risky Traffic** view surfaces network flows using protocols associated with lateral movement. Look specifically for traffic on ports **3389 (RDP)**, **445 (SMB)**, and **5985/5986 (WinRM)** — the Sub-Technique ports from T1021.
+**2 )** The **Risky Services Traffic** view surfaces network flows using protocols associated with lateral movement. Look specifically for traffic on ports **3389 (RDP)**, **445 (SMB)**, and **5985/5986 (WinRM)** — the Sub-Technique ports from T1021.
 
 **3 )** For each risky traffic flow displayed, consider:
 
@@ -183,7 +183,31 @@ https://attack.mitre.org/tactics/TA0008/
 
 **Insights → Resource Traffic**
 
-This view shows traffic at the individual workload level. Select any workload you identified from the Risky Traffic view and review what it is communicating with. This gives you the workload-level map of potential lateral movement paths in your environment.
+This view shows traffic at the individual workload level. Select any workload you identified from the Risky Services Traffic view and review what it is communicating with. This gives you the workload-level map of potential lateral movement paths in your environment.
+
+---
+
+## Task 2.4 – Label Insights
+
+**1 )** Navigate to:
+
+**Insights → Label Insights**
+
+**2 )** **Labels** are how Illumio classifies workloads — by role, environment, application, and location. Label Insights shows your entire workload inventory organised by these classifications, giving you a structured view of what you have and how it is grouped.
+
+**3 )** Review the label dimensions shown. For each workload listed, consider:
+
+- What **role** is this workload assigned? (e.g., Web, Database, Application, Build)
+- What **environment** does it belong to? (e.g., Production, Development, Staging)
+- Does the label reflect the workload's actual function — or is it unlabelled or incorrectly classified?
+
+> [!IMPORTANT]
+> Labels are the foundation of everything you see in Risky Services Traffic. When Insights surfaces an unexpected RDP connection, the label on the *source* workload is what tells you whether that connection is suspicious. An RDP connection originating from a workload labelled **Jump-Host** is normal administrative behaviour. The same connection originating from a workload labelled **Database** is a strong indicator of **Lateral Movement (TA0008)** — a compromised database host being used as a pivot point. Without accurate labels, Risky Services Traffic flows are difficult to interpret. With them, the anomalies are obvious.
+
+**4 )** Identify any workloads in your environment that are currently **unlabelled**. Unlabelled workloads are a blind spot — Insights cannot contextualise their traffic, and their behaviour cannot be accurately assessed as normal or suspicious.
+
+> [!TIP]
+> A common finding in initial Insights deployments is a mix of well-labelled production workloads and unlabelled development or shadow infrastructure. The unlabelled workloads are the ones most likely to be overlooked in an investigation — and the ones attackers most often target as stepping stones precisely because they attract less scrutiny.
 
 ---
 

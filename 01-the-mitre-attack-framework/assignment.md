@@ -160,8 +160,110 @@ https://attack.mitre.org/techniques/enterprise/
 
 ---
 
+## Task 2.3 – The Insights Console: Menu Overview and Personas
+
+**1 )** The **Insights** section of the Illumio console contains nine views, each surfacing a different category of security data from your environment. You will use these views throughout this course. Here is what each one is:
+
+| Menu Item | What it surfaces |
+|---|---|
+| **Insights Agent Findings** | AI-generated investigative reports scoped to a persona — your primary investigation workflow |
+| **Insights Hub** | A consolidated summary dashboard drawing signals from across all other Insights views |
+| **External Data Transfer** | Workloads sending unusually large volumes of data outside your environment |
+| **Known Public LLMs** | Traffic to publicly accessible AI services (ChatGPT, Claude, Gemini, etc.) — a data exfiltration risk vector |
+| **Label Insights** | Your workload inventory organised by label — role, environment, and application classifications |
+| **Country Insights** | Geographic distribution of external traffic from your environment |
+| **Firewall Insights** | Blocked and allowed traffic at the policy layer — what your rules are doing and where the gaps are |
+| **Risky Services Traffic** | Network flows using protocols associated with lateral movement — RDP, SMB, WinRM, SSH |
+| **Malicious IP Traffic** | Flows from your workloads to IP addresses matched against threat intelligence feeds |
+
+> [!NOTE]
+> This course covers all nine views. The table in step 5 below maps where each is explored in depth. For now, focus on understanding what each view is — the context for *why* each matters builds as you work through the modules.
+
+---
+
+**2 )** Insights organises its views around **personas** — pre-configured lenses that filter what you see based on your security role. The same underlying data is always present; the persona controls which views are surfaced and how findings are prioritised.
+
+To select a persona:
+
+1. Navigate to **Insights → Insights Agent Findings**
+2. Open the **Properties to View** dropdown at the top of the page
+3. Select one or more personas from the list and click **Done**
+
+You can select **multiple personas simultaneously** — useful when an investigation spans IR and threat hunting responsibilities.
+
+The available personas and the roles they are designed for:
+
+| Persona | Typical Roles |
+|---|---|
+| **All Insights** *(default)* | Cloud security architect, security engineer, DevSecOps engineer, threat detection engineer |
+| **Threat Hunting** | SOC analyst, threat detection engineer, threat hunter |
+| **Incident Response** | Cloud security engineer |
+| **Malware Defense** | Vulnerability management engineer, security risk analyst |
+| **Compliance Monitoring** | GRC analyst, cloud compliance analyst, cybersecurity risk analyst |
+| **Data Security** | Security risk analyst |
+| **Executive Dashboard** | CISO, VPs and other executives |
+| **IT Manager** | IT manager |
+
+---
+
+**3 )** The **Threat Hunting** persona is the deepest investigative tool in Insights and the one this course focuses on throughout. It is designed for analysts who need to move from an initial signal to a structured, evidence-based picture of what is happening in the environment.
+
+To launch a Threat Hunter investigation:
+
+1. Navigate to **Insights → Insights Agent Findings**
+2. Select **Threat Hunter** from the **Properties to View** dropdown and click **Done**
+3. Select one of the findings to open the **Investigation Analysis** pane
+4. From here you can click the **+** icon to select a time frame and launch a new investigation — you will do this in full in Module 5
+
+> [!NOTE]
+> You will use this workflow in full detail in **Module 5: Incident Response with Illumio Insights**. The steps here are an orientation — you do not need to complete a full investigation now.
+
+The analysis takes a few minutes. When complete, the report contains four structured sections:
+
+| Section | What it contains |
+|---|---|
+| **Overview** | An attention level rating (Critical, High, Medium, or Low) and a summary of the findings |
+| **Findings** | Detailed descriptions of discovered threats, the ATT&CK Tactic(s) in use, and the number of workloads impacted |
+| **Workloads in Flow** | A visual map of traffic flows associated with each threat, with options to drill into individual workloads and quarantine compromised resources |
+| **Recommended Actions** | Prioritised response steps targeted at specific teams: SOC, Incident Response, Network Security, Cloud Engineering, IAM, and Application/Database owners |
+
+> [!IMPORTANT]
+> The Findings section labels each discovered threat with its **ATT&CK Tactic ID** — for example, TA0008 (Lateral Movement) or TA0011 (Command and Control). This is the direct bridge between the framework you are learning and the live alert you are responding to. Every Tactic you study in Modules 1–4 is a label you will recognise when it appears in a Threat Hunter Findings report.
+
+---
+
+**4 )** Two features inside the Threat Hunter persona let you refine how investigations develop over time:
+
+**Comments** — You can add comments to any Finding. Insights Agent classifies each automatically:
+
+- **Instructional comment** — Contains actionable guidance (e.g., *"This is a false positive; ignore going forward"* or *"Prioritise region X"*). Incorporated into the next investigation, adjusting its focus accordingly.
+- **Collaborative comment** — A note for your team (e.g., *"Please review this later"*). Preserved for team communication but does not influence future analyses.
+
+**Tags** — Each investigation can be tagged with an analyst verdict (True Positive, False Positive, Benign Positive, Undetermined) and with MITRE Tactic classifications. Insights Agent may assign MITRE Tactic tags automatically based on what it detects. Tagged investigations are searchable and filterable in the Agent Findings view.
+
+> [!TIP]
+> Use Instructional comments to train the investigation to your environment. A single comment telling the agent to ignore a known-good administrative flow eliminates that false positive from every subsequent investigation — the persona adapts over time.
+
+---
+
+**5 )** The nine Insights menu items are covered in depth across this course at the points where they are most relevant to the ATT&CK concepts being studied:
+
+| Menu Item | Covered in depth | ATT&CK connection |
+|---|---|---|
+| Risky Services Traffic | Module 2 | Lateral Movement (TA0008) — T1021 RDP/SMB/WinRM |
+| Label Insights | Module 2 | Workload classification — understanding what is risky and why |
+| Malicious IP Traffic | Module 3 | Command and Control (TA0011) |
+| External Data Transfer | Module 3 | Exfiltration (TA0010) |
+| Firewall Insights | Module 3 | Policy-layer detection for C2 and exfiltration |
+| Country Insights | Module 3 (introduced) / Module 4 (nation-state APT context) | C2 geography + APT attribution |
+| Insights Agent Findings | Module 5 | Full IR investigation workflow |
+| Insights Hub | Module 5 | IR summary dashboard |
+| Known Public LLMs | Module 6 Optional | Data security — shadow AI as an exfiltration risk |
+
+---
+
 **✅ Module 1 Complete**
 
-You now understand the structure of the MITRE ATT&CK framework and how Illumio Insights uses its language. In Module 2 you will research the first half of the attack kill chain — from Initial Access through to Lateral Movement — using the ATT&CK website.
+You now understand the structure of the MITRE ATT&CK framework, how Illumio Insights uses its language, and how the nine Insights views and personas let you investigate threats from the perspective of your specific security role. In Module 2 you will research the first half of the attack kill chain — from Initial Access through to Lateral Movement — using the ATT&CK website.
 
 Proceed to **Module 2: The Attack Path — Initial Access to Lateral Movement**.

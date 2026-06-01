@@ -12,7 +12,7 @@ notes:
 
     The later-stage Tactics are where the damage becomes visible. By this point the attacker has a foothold, has moved where they need to be, and is now collecting data, maintaining a communication channel, and preparing to exfiltrate.
 
-    These are also the Tactics where Illumio Insights adds the most detection value. This module connects each Tactic directly to the Insights views that surface it — Malicious IP Threats, External Data Transfer, and Country Insights.
+    These are also the Tactics where Illumio Insights adds the most detection value. This module connects each Tactic directly to the Insights views that surface it — Malicious IP Traffic, External Data Transfer, Firewall Insights, and Country Insights.
 
     **The single takeaway: Exfiltration (TA0010) and Command and Control (TA0011) are the Tactics Illumio Insights is built to detect and interrupt.**
 
@@ -123,7 +123,7 @@ https://attack.mitre.org/tactics/TA0011/
 
 **1 )** In your **Illumio Console**, navigate to:
 
-**Insights → Malicious IP Threats**
+**Insights → Malicious IP Traffic**
 
 **2 )** This view surfaces traffic flows from workloads in your environment to **known malicious IP addresses**, matched against threat intelligence feeds. A flow to a known malicious IP is a strong signal of **Command and Control (TA0011)** activity — specifically T1071 or one of its Sub-Techniques.
 
@@ -173,6 +173,27 @@ https://attack.mitre.org/tactics/TA0011/
 
 ---
 
+## Task 2.4 – Firewall Insights
+
+**1 )** Navigate to:
+
+**Insights → Firewall Insights**
+
+**2 )** **Firewall Insights** shows traffic at the policy enforcement layer — what your segmentation rules are currently blocking, what they are allowing, and where gaps exist between what you intend to permit and what is actually flowing. It operates on the same traffic data as the other Insights views but surfaces it from a controls perspective rather than a threat perspective.
+
+**3 )** Review the traffic shown. For the context of this module, focus on two patterns:
+
+**Blocked outbound traffic** — Your policy is actively denying connections from internal workloads to external destinations. This is the policy working correctly. However, look at *which* workloads are generating blocked outbound attempts. A workload repeatedly attempting connections that are being denied may indicate an attacker trying to establish a C2 channel (TA0011) and searching for an open port or protocol.
+
+**Allowed traffic with no expected business purpose** — Traffic that is not blocked but has no clear justification. This is the more dangerous pattern — it represents active flows that your policy permits but that may not have been explicitly authorised. Unexpected outbound HTTPS from a database server, for example, would be allowed by many default policies while being a strong indicator of exfiltration (TA0010).
+
+> [!IMPORTANT]
+> Firewall Insights maps directly to **ATT&CK Technique T1008 – Fallback Channels**. Attackers who find their primary C2 channel blocked will systematically try alternative protocols — HTTP, then HTTPS, then DNS, then ICMP — until they find one that passes through. A pattern of blocked attempts across multiple protocols from the same workload, followed by a successful outbound connection on a different protocol, is exactly what T1008 looks like in practice. Firewall Insights is where that pattern becomes visible.
+
+**4 )** Note any persistent blocked attempts in your environment. Cross-reference the source workloads against what you observed in Malicious IP Traffic and External Data Transfer. Blocked attempts from the same workload that also appears in those views significantly strengthens the case for an active C2 investigation.
+
+---
+
 # Task 3: The End State — Impact (TA0040)
 ==========
 
@@ -202,7 +223,7 @@ https://attack.mitre.org/tactics/TA0040/
 | Initial Access to Evasion (TA0001–TA0005) | EDR, email security, patching | None |
 | Credential Access to Discovery (TA0006–TA0007) | EDR, identity tooling | Partial (Resource Traffic) |
 | **Lateral Movement (TA0008)** | **Network controls** | **Strong detection + containment** |
-| **Collection to C2 (TA0009–TA0011)** | **Network monitoring** | **Strong detection (Insights views)** |
+| **Collection to C2 (TA0009–TA0011)** | **Network monitoring** | **Strong detection (Malicious IP Traffic, External Data Transfer, Firewall Insights)** |
 | Impact (TA0040) | Backup/recovery | Containment limits scope |
 
 ---

@@ -114,12 +114,12 @@ https://attack.mitre.org/techniques/T1021/
 
 | Sub-Technique | Protocol | Default Port | Illumio Insights view |
 |---|---|---|---|
-| T1021.001 | Remote Desktop Protocol (RDP) | 3389 | Risky Traffic |
-| T1021.002 | SMB/Windows Admin Shares | 445 | Risky Traffic |
-| T1021.003 | DCOM | 135 | Risky Traffic |
+| T1021.001 | Remote Desktop Protocol (RDP) | 3389 | Risky Services Traffic |
+| T1021.002 | SMB/Windows Admin Shares | 445 | Risky Services Traffic |
+| T1021.003 | DCOM | 135 | Risky Services Traffic |
 | T1021.004 | SSH | 22 | Resource Traffic |
 | T1021.005 | VNC | 5900 | Resource Traffic |
-| T1021.006 | Windows Remote Management (WinRM) | 5985/5986 | Risky Traffic |
+| T1021.006 | Windows Remote Management (WinRM) | 5985/5986 | Risky Services Traffic |
 
 **3 )** For each Sub-Technique, the **Mitigations** section will list one or more M-codes. Note which M-codes appear most frequently across the Sub-Techniques — the most commonly appearing ones represent the controls with the broadest coverage of this Technique family.
 
@@ -205,10 +205,46 @@ condition:
 
 ---
 
-# Task 4: Mapping Illumio to the ATT&CK Matrix
+# Task 4: Known Public LLMs — Shadow AI as an Exfiltration Risk
 ==========
 
-## Task 4.1 – Where Illumio Sits on the Full Matrix
+## Task 4.1 – What Known Public LLMs Surfaces
+
+**1 )** Navigate to:
+
+**Insights → Known Public LLMs**
+
+**2 )** This view surfaces traffic from your environment's workloads to publicly accessible AI services — ChatGPT, Claude, Gemini, Copilot, and similar platforms. It is the only Insights view that does not map directly to a specific ATT&CK Tactic being used against you — instead, it addresses the risk that your own users or workloads are inadvertently creating.
+
+**3 )** Review the workloads shown. For each one, consider:
+
+- Is this a user workload or a server? A developer workstation accessing ChatGPT may be a productivity tool. An application server sending data to an external LLM API is an automated pipeline that warrants scrutiny.
+- What volume of data is transferring? Small queries are low risk. Large outbound payloads to an LLM API could indicate that sensitive data — source code, customer records, internal documentation — is being submitted to a service outside your control.
+- Is this traffic sanctioned? Does your organisation have a policy governing which AI services are approved, and are these workloads complying with it?
+
+> [!IMPORTANT]
+> From an ATT&CK perspective, the risk is **T1567 – Exfiltration Over Web Service** (TA0010). An attacker who has compromised a workload could use an approved, outbound-allowed LLM API endpoint as an exfiltration channel — data leaves as an API request to a domain your firewall trusts. This is exactly the same pattern as T1567.002 (Exfiltration to Cloud Storage) but using an AI service as the destination. Known Public LLMs makes this traffic visible so you can establish a baseline and investigate anomalies.
+
+---
+
+## Task 4.2 – Establishing a Baseline
+
+**1 )** The first time you review Known Public LLMs, your task is not to block everything — it is to understand what is expected. Identify:
+
+- Which workloads legitimately access LLM services as part of approved development or operations workflows?
+- What is the typical volume and frequency of that traffic?
+
+**2 )** Any workload accessing LLM services that is *not* a known developer or AI-enabled application warrants immediate investigation. Server-tier workloads — databases, application backends, build systems — have no expected business reason to submit data to an external AI service.
+
+> [!TIP]
+> Cross-reference Known Public LLMs against Label Insights. A workload labelled **Database** or **Application-Backend** appearing in Known Public LLMs is an anomaly that does not require a Malicious IP match to be worth investigating. The combination of the workload's role and its unexpected external destination is the signal.
+
+---
+
+# Task 5: Mapping Illumio to the ATT&CK Matrix
+==========
+
+## Task 5.1 – Where Illumio Sits on the Full Matrix
 
 **1 )** The final exercise in this course is a complete, honest coverage map. Where does Illumio's combined detection and containment capability sit across all 14 ATT&CK Tactics?
 
@@ -223,10 +259,10 @@ condition:
 | TA0005 Defense Evasion | None — endpoint layer | None |
 | TA0006 Credential Access | None — endpoint/identity layer | None |
 | TA0007 Discovery | Partial — unusual internal scanning visible in traffic | Detection via Resource Traffic |
-| **TA0008 Lateral Movement** | **Strong** — RDP/SMB/WinRM flows between workloads | **Risky Traffic detection + policy block** |
-| TA0009 Collection | Partial — large internal data movements before exfil | External Data Transfer (internal) |
-| **TA0010 Exfiltration** | **Strong** — unusual outbound volume to external destinations | **External Data Transfer detection** |
-| **TA0011 Command and Control** | **Strong** — known malicious IPs, unusual outbound connections | **Malicious IP Threats detection** |
+| **TA0008 Lateral Movement** | **Strong** — RDP/SMB/WinRM flows between workloads | **Risky Services Traffic detection + policy block** |
+| TA0009 Collection | Partial — large internal data movements before exfil | External Data Transfer (internal staging) |
+| **TA0010 Exfiltration** | **Strong** — unusual outbound volume to external destinations | **External Data Transfer + Known Public LLMs detection** |
+| **TA0011 Command and Control** | **Strong** — known malicious IPs, unusual outbound connections | **Malicious IP Traffic + Firewall Insights detection** |
 | TA0040 Impact | Partial — encryption causes observable traffic changes | Detection via anomaly; containment limits scope |
 
 **2 )** This table is deliberately honest. Illumio is not a replacement for EDR, email security, identity tools, or endpoint controls — it is the network layer that the other tools do not cover. Its value is specifically and defensibly in the **middle of the kill chain**.
@@ -235,7 +271,7 @@ condition:
 
 ---
 
-## Task 4.2 – Building Your Own Coverage Map
+## Task 5.2 – Building Your Own Coverage Map
 
 **1 )** Return to the ATT&CK Navigator:
 
@@ -261,6 +297,7 @@ You have completed the entire MITRE ATT&CK with Illumio Insights course. You can
 - Understand the difference between IOCs and IOAs — and why Illumio Insights operates at the IOA level
 - Write and interpret YARA rules mapped to ATT&CK Techniques
 - Build and maintain an ATT&CK Navigator coverage map for your organisation
+- Assess the risk of Known Public LLM traffic as an exfiltration vector and establish a baseline in your environment
 
 > [!NOTE]
 > The MITRE ATT&CK website is a living resource — new Techniques are documented as novel attack methods are discovered, and existing Technique pages are updated as new Procedure Examples are published. Returning to it regularly, particularly when a new major incident is reported publicly, will continue to build your framework fluency over time.

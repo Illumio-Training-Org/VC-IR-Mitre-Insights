@@ -36,18 +36,37 @@ In this module you will use the **Illumio Insights Agent** to investigate suspic
 # Task 1: Launching and Reading an Investigation
 ==========
 
-## Task 1.1 – The Insights Agent
+## Task 1.1 – Insights Hub
 
-**1 )** In your **Illumio Console**, navigate to:
+**1 )** Before launching a formal investigation, start with the high-level picture. In your **Illumio Console**, navigate to:
 
-**Insights → Insights Agent**
+**Insights → Insights Hub**
 
-**2 )** Review the persona focus areas displayed. Each represents a different analyst role — the Insights Agent adapts its analysis and recommendations based on which you select. For this investigation, select **Incident Response**.
+**2 )** The **Insights Hub** is a consolidated summary dashboard that draws signals from across all other Insights views — Risky Services Traffic, Malicious IP Traffic, External Data Transfer, Country Insights, Firewall Insights, and more — into a single overview. It is designed to answer the question: *"What is the most important thing happening in my environment right now?"*
 
-**3 )** Select **Start Investigation** at the top of the page.
+**3 )** Review what the Hub is currently surfacing. Note:
+
+- Which views are showing elevated activity?
+- Are there any findings that cross multiple views — for example, a workload appearing in both Risky Services Traffic and Malicious IP Traffic simultaneously?
+- What is the overall severity picture across your environment?
+
+> [!TIP]
+> A workload appearing in multiple Insights views at once is a high-confidence signal. A single Risky Services Traffic hit could be legitimate administration. That same workload also appearing in Malicious IP Traffic and generating External Data Transfer anomalies is an investigation that cannot wait.
+
+---
+
+## Task 1.2 – Insights Agent Findings
+
+**1 )** From the Insights Hub, move to the formal investigation workflow. Navigate to:
+
+**Insights → Insights Agent Findings**
+
+**2 )** Open the **Properties to View** dropdown and select the **Incident Response** persona, then click **Done**. The Incident Response persona filters findings through the lens of a cloud security engineer actively managing a live incident — Risky Services Traffic, Malicious IP Traffic, and Country Insights are the views it prioritises.
+
+**3 )** Select one of the findings to open the **Investigation Analysis** pane, then click the **+** icon to start a new investigation.
 
 > [!NOTE]
-> If a previous IR investigation exists, select **View Details** and use the **+** icon at the top of the page to start a new one.
+> If a previous IR investigation exists, use the **+** icon at the top of the page to start a new one alongside it.
 
 **4 )** Select **Last 24 hours** from the time range options, then select **Investigate**.
 
@@ -62,9 +81,9 @@ In this module you will use the **Illumio Insights Agent** to investigate suspic
 
 ---
 
-## Task 1.2 – Reading the Investigation Sections
+## Task 1.3 – Reading the Investigation Sections
 
-**1 )** Navigate to **Insights → Agent Summaries** and select the Incident Response summary you just created.
+**1 )** Navigate to **Insights → Insights Agent Findings** and select the Incident Response summary you just created.
 
 **2 )** Work through each section in order:
 
@@ -169,8 +188,8 @@ In this module you will use the **Illumio Insights Agent** to investigate suspic
 
 | What Insights showed | ATT&CK Tactic | ATT&CK Technique |
 |---|---|---|
-| Risky Traffic (RDP/SMB/WinRM flows) | TA0008 Lateral Movement | T1021 Remote Services |
-| Malicious IP Threat (outbound to known bad IP) | TA0011 Command and Control | T1071 Application Layer Protocol |
+| Risky Services Traffic (RDP/SMB/WinRM flows) | TA0008 Lateral Movement | T1021 Remote Services |
+| Malicious IP Traffic (outbound to known bad IP) | TA0011 Command and Control | T1071 Application Layer Protocol |
 | External Data Transfer anomaly | TA0010 Exfiltration | T1041 / T1567 |
 | Quarantine action taken | — | Blast radius contained |
 
