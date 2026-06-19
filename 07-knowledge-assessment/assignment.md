@@ -31,7 +31,7 @@ difficulty: ""
 timelimit: 0
 lab_config:
   default_layout: AssignmentLeft
-  default_layout_sidebar_size: 0
+  default_layout_sidebar_size: 50
 enhanced_loading: null
 ---
 

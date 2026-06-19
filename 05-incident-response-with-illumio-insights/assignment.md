@@ -22,7 +22,8 @@ notes:
 difficulty: ""
 timelimit: 2700
 lab_config:
-  default_layout_sidebar_size: 0
+  default_layout: AssignmentLeft
+  default_layout_sidebar_size: 100
 enhanced_loading: null
 ---
 
@@ -203,7 +204,7 @@ Consider the following as you review your Recommended Actions:
 
 **1 )** Return to **Workloads in Flow** in the Investigation Analysis.
 
-**2 )** In the **Actions** column, select **Quarantine** for the first workload listed.
+**2 )** In the **Actions** column, select **Quarantine** for a cloud workload (AWS, Azure, or GCP). Quarantine is only available for cloud virtual machines — the button will not appear for on-premises workloads.
 
 **3 )** Read the information in the confirmation dialogue carefully — it explains exactly what quarantine does and which traffic is blocked versus preserved. Critical services (DNS, PCE communication) and SSH for responders are typically preserved so the workload remains manageable.
 
@@ -228,12 +229,12 @@ Consider the following as you review your Recommended Actions:
 
 ---
 
-**7 ) Quarantine and Cloud Workloads — Agentless Considerations**
+**7 ) Quarantine — Cloud Workloads Only**
 
-The quarantine behaviour you just used works differently depending on how a workload is managed. For on-premises workloads protected by an Illumio **VEN (Virtual Enforcement Node)**, quarantine policy is written and enforced directly on the host. For **agentless cloud workloads** — those managed through Illumio's cloud integration without a VEN — quarantine is enforced through the cloud provider's native security controls. This distinction matters because the blast radius and behaviour of a quarantine action can vary significantly by platform.
+The Quarantine feature in Illumio Insights is available **only for cloud virtual machines in AWS, Azure, and GCP**. It is not available for on-premises workloads protected by a VEN. Quarantine is enforced through the cloud provider's native security controls — Illumio writes rules directly to the cloud provider's network controls rather than to the host.
 
 > [!NOTE]
-> Quarantine for cloud workloads requires an **Illumio Segmentation license** in addition to Insights. Write access to the cloud account is also required — if the account was onboarded with read-only permissions, quarantine will not execute. A **Quarantine Failed** status will appear if permissions are insufficient or if the resource's controls are locked.
+> Quarantine requires an **Illumio Segmentation license** in addition to Insights. Write access to the cloud account is also required — if the account was onboarded with read-only permissions, quarantine will not execute. A **Quarantine Failed** status will appear if permissions are insufficient or if the resource's controls are locked.
 
 The enforcement model by cloud provider:
 

@@ -20,7 +20,8 @@ notes:
 difficulty: ""
 timelimit: 3600
 lab_config:
-  default_layout_sidebar_size: 0
+  default_layout: AssignmentLeft
+  default_layout_sidebar_size: 100
 enhanced_loading: null
 ---
 
