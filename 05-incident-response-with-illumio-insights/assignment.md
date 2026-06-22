@@ -19,11 +19,17 @@ notes:
     **The single takeaway: Insights translates network behaviour into ATT&CK language and gives you the tools to act on it — from detection through to quarantine — in a single workflow.**
 
     Estimated time: 20–25 minutes
+tabs:
+- id: gnnrqyaqg8xy
+  title: Knowledge Assessment
+  type: service
+  hostname: bookworm
+  port: 8080
 difficulty: ""
 timelimit: 2700
 lab_config:
   default_layout: AssignmentLeft
-  default_layout_sidebar_size: 100
+  default_layout_sidebar_size: 50
 enhanced_loading: null
 ---
 

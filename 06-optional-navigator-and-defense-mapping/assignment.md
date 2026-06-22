@@ -17,11 +17,17 @@ notes:
     There is no time pressure on this module. Explore at your own pace — the Navigator rewards experimentation.
 
     Estimated time: 50–60 minutes
+tabs:
+- id: ilsxb20wehvp
+  title: Knowledge Assessment
+  type: service
+  hostname: bookworm
+  port: 8080
 difficulty: ""
 timelimit: 5400
 lab_config:
   default_layout: AssignmentLeft
-  default_layout_sidebar_size: 100
+  default_layout_sidebar_size: 50
 enhanced_loading: null
 ---
 

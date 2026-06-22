@@ -17,11 +17,17 @@ notes:
     **The single takeaway: Exfiltration (TA0010) and Command and Control (TA0011) are the Tactics Illumio Insights is built to detect and interrupt.**
 
     Estimated time: 25–30 minutes
+tabs:
+- id: apbweke9aqtv
+  title: Knowledge Assessment
+  type: service
+  hostname: bookworm
+  port: 8080
 difficulty: ""
 timelimit: 3600
 lab_config:
   default_layout: AssignmentLeft
-  default_layout_sidebar_size: 100
+  default_layout_sidebar_size: 50
 enhanced_loading: null
 ---
 

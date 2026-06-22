@@ -17,11 +17,17 @@ notes:
     **The single takeaway: Every ATT&CK Tactic you learn translates directly into faster, more confident incident response when Insights surfaces it in an alert.**
 
     Estimated time: 20–25 minutes
+tabs:
+- id: 7xn8zazgc0mb
+  title: Knowledge Assessment
+  type: service
+  hostname: bookworm
+  port: 8080
 difficulty: ""
 timelimit: 2700
 lab_config:
   default_layout: AssignmentLeft
-  default_layout_sidebar_size: 100
+  default_layout_sidebar_size: 50
 enhanced_loading: null
 ---
 

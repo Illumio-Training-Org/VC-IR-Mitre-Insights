@@ -1,0 +1,29 @@
+#!/bin/sh
+
+# Only start the server if port 8080 is not already in use.
+# The bookworm sandbox persists across challenges — if a previous
+# module already started this server, leave it running.
+if ss -tlnp 2>/dev/null | grep -q ':8080 '; then
+    echo "Assessment panel already running on port 8080."
+    exit 0
+fi
+
+apt-get update -o Acquire::Check-Valid-Until=false \
+                -o Acquire::Languages=none \
+                -o Dir::Cache::pkgcache="" \
+                -o Dir::Cache::srcpkgcache="" \
+&& apt-get install -y --no-install-recommends curl \
+&& rm -rf /var/lib/apt/lists/*
+
+mkdir -p /opt/lab
+
+cd /opt/lab
+
+curl -L -o index.html \
+https://raw.githubusercontent.com/Illumio-Training-Org/Mitre-01-Labs/main/labintro.html
+
+python3 -m http.server 8080 > server.log 2>&1 &
+echo $! > /opt/lab/server.pid
+sleep 2
+echo "Assessment panel started on port 8080."
+cat server.log

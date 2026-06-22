@@ -17,11 +17,17 @@ notes:
     **The single takeaway: Lateral Movement (TA0008) is where the blast radius of an incident is determined — and it is where Illumio's detection and containment capabilities are strongest.**
 
     Estimated time: 25–30 minutes
+tabs:
+- id: zvckoiyj12yv
+  title: Knowledge Assessment
+  type: service
+  hostname: bookworm
+  port: 8080
 difficulty: ""
 timelimit: 3600
 lab_config:
   default_layout: AssignmentLeft
-  default_layout_sidebar_size: 100
+  default_layout_sidebar_size: 50
 enhanced_loading: null
 ---
 
