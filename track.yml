@@ -1,7 +1,7 @@
-slug: 321-mitre-attack-sp
+slug: 341-mitre-attack-sp
 id: db0mgubtbkxv
 revision: 1
-title: 321-MITRE ATT&CK - Insights
+title: 341-MITRE ATT&CK - Insights
 teaser: A practical self-paced course covering the MITRE ATT&CK framework from foundations
   to incident response, with Illumio Insights mapped throughout.
 description: |-
@@ -36,6 +36,5 @@ lab_config:
   hideStopButton: false
   feedback_recap_enabled: true
   feedback_tab_enabled: false
-  override_challenge_layout: false
   loadingMessages: true
 enhanced_loading: null
